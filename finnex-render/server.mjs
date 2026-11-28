@@ -61,6 +61,36 @@ async function prepararFoto(raw) {
   return 'data:image/jpeg;base64,' + out.toString('base64');
 }
 
+/* ---------- esquema dos slides: erros claros em vez de 500 ---------- */
+const isStr = (v) => typeof v === 'string' && v.trim() !== '';
+const isArr = (v, min = 1) => Array.isArray(v) && v.length >= min;
+function checarEsquema(slides) {
+  const e = [];
+  slides.forEach((s, i) => {
+    const t = `Slide ${i + 1} (${s.tipo})`;
+    const exige = (ok, campo, forma) => { if (!ok) e.push(`${t}: campo "${campo}" ausente ou invalido (${forma})`); };
+    switch (s.tipo) {
+      case 'capa': exige(isStr(s.titulo), 'titulo', 'texto'); break;
+      case 'texto':
+        exige(isStr(s.titulo), 'titulo', 'texto');
+        if (s.ranking !== undefined) exige(isArr(s.ranking) && s.ranking.every((r) => r && isStr(String(r.pos)) && isStr(r.nome)), 'ranking', 'lista de {pos, nome}');
+        if (s.chips !== undefined) exige(isArr(s.chips) && s.chips.every((c) => c && isStr(String(c.valor))), 'chips', 'lista de {rotulo, valor}');
+        break;
+      case 'lista': exige(isStr(s.titulo), 'titulo', 'texto'); exige(isArr(s.itens, 1) && s.itens.every(isStr), 'itens', 'lista de textos'); break;
+      case 'dado':
+        exige(s.numero && typeof s.numero === 'object' && isStr(String(s.numero.valor ?? '')), 'numero', '{prefixo?, valor, sufixo?}');
+        exige(isStr(s.legenda), 'legenda', 'texto');
+        if (s.barras !== undefined) exige(isArr(s.barras) && s.barras.every((b) => b && typeof b.valor === 'number' && b.valor > 0), 'barras', 'lista de {valor numerico > 0, rotulo, texto, destaque?}');
+        break;
+      case 'comparacao': exige(isStr(s.titulo), 'titulo', 'texto'); exige(isArr(s.cards, 2) && s.cards.every((c) => c && isStr(String(c.destaque)) && isStr(c.texto)), 'cards', 'lista de {rotulo, destaque, texto, bolso?}'); break;
+      case 'virada': exige(isStr(s.titulo), 'titulo', 'texto'); exige(isArr(s.itens, 1) && s.itens.every((it) => it && isStr(it.texto)), 'itens', 'lista de {rotulo, texto}'); break;
+      case 'cta': exige(isStr(s.titulo), 'titulo', 'texto'); exige(isArr(s.botoes, 1) && s.botoes.every(isStr), 'botoes', 'lista de textos'); break;
+      default: e.push(`${t}: tipo desconhecido (use capa, texto, lista, dado, comparacao, virada, cta)`);
+    }
+  });
+  return e;
+}
+
 /* ---------- renderizacao ---------- */
 async function renderizar(body) {
   const post = body && body.post;
@@ -68,6 +98,8 @@ async function renderizar(body) {
     || !['marinho', 'verde', 'gelo'].includes(post.capa)) throw Object.assign(new Error('post invalido'), { code: 400 });
   // Nunca confiar em s.imagem vindo de fora: o Satori buscaria URLs remotas (SSRF).
   post.slides = post.slides.map((s) => { if (!s || typeof s !== 'object') throw Object.assign(new Error('slide invalido'), { code: 400 }); const { imagem, ...resto } = s; return resto; });
+  const erros = checarEsquema(post.slides);
+  if (erros.length) throw Object.assign(new Error('esquema invalido'), { code: 400, erros });
   const avisos = validate(brand, post);
   if (avisos.some((a) => a.startsWith('Não há sequência'))) throw Object.assign(new Error(avisos[0]), { code: 400 });
   if (body.imagem && post.slides[0].tipo === 'capa') post.slides[0].imagem = await prepararFoto(body.imagem);
@@ -125,8 +157,8 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(404); res.end();
   } catch (e) {
     const code = e.code === 400 || e.code === 429 ? e.code : 500;
-    if (code === 500) console.error('erro:', e.message);
-    json(res, code, { erro: code === 500 ? 'falha ao renderizar' : e.message });
+    if (code === 500) console.error('erro:', e.stack || e.message);
+    json(res, code, code === 500 ? { erro: 'falha ao renderizar', detalhe: String(e.message).slice(0, 300) } : { erro: e.message, ...(e.erros ? { erros: e.erros } : {}) });
   }
 });
 server.requestTimeout = 120000; server.headersTimeout = 15000;
