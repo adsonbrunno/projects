@@ -1,0 +1,48 @@
+{
+  "handle": "@Finnexbr",
+  "disclaimer": "Conteúdo educativo. Não é recomendação de investimento.",
+  "cores": {
+    "marinho": "#0A0F1C",
+    "verde": "#19E68C",
+    "verde_escuro": "#00A86B",
+    "gelo": "#F4F6F8",
+    "nevoa": "#E9ECF1",
+    "tinta": "#141B2C",
+    "grafite": "#1E2433",
+    "cinza": "#4A5468",
+    "cinza_claro": "#9AA4B8",
+    "linha": "#C9CFDA",
+    "contorno_escuro": "#3A4256"
+  },
+  "sequencias": {
+    "marinho": {
+      "5": ["marinho", "gelo", "verde", "gelo", "marinho"],
+      "6": ["marinho", "gelo", "verde", "gelo", "gelo", "marinho"],
+      "7": ["marinho", "gelo", "gelo", "verde", "gelo", "marinho", "marinho"],
+      "8": ["marinho", "gelo", "gelo", "verde", "gelo", "marinho", "gelo", "marinho"],
+      "9": ["marinho", "gelo", "gelo", "verde", "gelo", "gelo", "marinho", "gelo", "marinho"],
+      "10": ["marinho", "gelo", "gelo", "verde", "gelo", "gelo", "marinho", "gelo", "gelo", "marinho"]
+    },
+    "verde": {
+      "5": ["verde", "marinho", "verde", "gelo", "verde"],
+      "6": ["verde", "marinho", "verde", "marinho", "gelo", "verde"],
+      "7": ["verde", "marinho", "marinho", "verde", "gelo", "marinho", "verde"],
+      "8": ["verde", "marinho", "marinho", "verde", "marinho", "marinho", "gelo", "verde"],
+      "9": ["verde", "marinho", "marinho", "verde", "marinho", "marinho", "marinho", "gelo", "verde"],
+      "10": ["verde", "marinho", "marinho", "verde", "marinho", "marinho", "verde", "marinho", "gelo", "verde"]
+    },
+    "gelo": {
+      "5": ["gelo", "gelo", "marinho", "verde", "marinho"],
+      "6": ["gelo", "gelo", "marinho", "gelo", "verde", "marinho"],
+      "7": ["gelo", "gelo", "marinho", "gelo", "gelo", "verde", "marinho"],
+      "8": ["gelo", "gelo", "marinho", "gelo", "gelo", "gelo", "verde", "marinho"],
+      "9": ["gelo", "gelo", "marinho", "gelo", "gelo", "gelo", "gelo", "verde", "marinho"],
+      "10": ["gelo", "gelo", "marinho", "gelo", "gelo", "marinho", "gelo", "gelo", "verde", "marinho"]
+    }
+  },
+  "tipografia": {
+    "marinho": { "capa": 104, "capaPosicao": "inferior", "titulo": 72, "tituloPeso": 700, "corpo": 40, "dado": 208 },
+    "verde":   { "capa": 116, "capaPosicao": "centro",   "titulo": 76, "tituloPeso": 700, "corpo": 40, "dado": 240 },
+    "gelo":    { "capa": 96,  "capaPosicao": "superior", "titulo": 68, "tituloPeso": 500, "corpo": 40, "dado": 200 }
+  }
+}

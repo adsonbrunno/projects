@@ -1,0 +1,13 @@
+{
+  "name": "finnex-render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@resvg/resvg-js": "2.x",
+    "satori": "0.x",
+    "sharp": "0.x"
+  }
+}

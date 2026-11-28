@@ -1,0 +1,49 @@
+# Servico de render dos carrosseis da Finnex (projeto de teste, isolado da NeoWave e da Helen).
+# Variaveis (campo Environment do Docker Manager, nunca no Git):
+#   RENDER_KEY   chave secreta (>= 32 caracteres) usada pelo n8n no cabecalho X-Render-Key
+#   PUBLIC_BASE  https://<IMG_HOST>
+#   IMG_HOST     hostname publico das imagens, ex.: finnex.189-24-6-110.sslip.io
+# /renderizar NAO tem rota publica: o n8n chama http://finnex-render:3000/renderizar pela rede interna.
+# So /img/<id>/<NN>.png (GET) sai pelo Traefik, para a Graph API do Instagram baixar as imagens.
+services:
+  finnex-render:
+    build:
+      context: https://github.com/adsonbrunno/projects.git#main:finnex-render
+    image: finnex-render:latest
+    container_name: finnex-render
+    restart: unless-stopped
+    environment:
+      - RENDER_KEY=${RENDER_KEY}
+      - PUBLIC_BASE=${PUBLIC_BASE}
+      - TTL_MIN=60
+      - OUT_DIR=/data/out
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /data:size=256m,uid=1000,gid=1000
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [n8n_default]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=n8n_default
+      - traefik.http.routers.finnex-img.rule=Host(`${IMG_HOST}`) && PathPrefix(`/img/`) && Method(`GET`)
+      - traefik.http.routers.finnex-img.entrypoints=websecure
+      - traefik.http.routers.finnex-img.tls=true
+      - traefik.http.routers.finnex-img.tls.certresolver=letsencrypt
+      - traefik.http.routers.finnex-img.service=finnex-img
+      - traefik.http.routers.finnex-img.middlewares=finnex-img-limit@docker,finnex-img-sec@docker
+      - traefik.http.services.finnex-img.loadbalancer.server.port=3000
+      - traefik.http.middlewares.finnex-img-limit.ratelimit.average=120
+      - traefik.http.middlewares.finnex-img-limit.ratelimit.period=1m
+      - traefik.http.middlewares.finnex-img-limit.ratelimit.burst=60
+      - traefik.http.middlewares.finnex-img-sec.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.finnex-img-sec.headers.STSSeconds=31536000
+
+networks:
+  n8n_default:
+    external: true
