@@ -265,9 +265,17 @@ function frame(s, i, ctx) {
   // por quem monta o post — o microserviço de render, não este arquivo).
   // Só afeta a capa; todos os outros tipos de slide seguem 100% no sistema de cor chapada.
   const hasPhoto = s.tipo === 'capa' && !!s.imagem;
+  // O conteúdo da capa com foto é empurrado pra baixo (capaPosicao: 'inferior'), bem onde
+  // o degradê fica mais opaco — ali o texto some DENTRO da cor de fundo da sequência (raw.bg).
+  // Só "marinho" é escuro o bastante pra legenda clara; "verde" e "gelo" são fundos claros
+  // e precisam de texto escuro, senão o título/corpo ficam ilegíveis sobre eles.
+  const fotoEscura = bg === 'marinho';
   const t = hasPhoto
-    ? { ...raw, title: c.gelo, body: rgba(c.gelo, 0.92), strong: c.gelo, kicker: c.verde,
-        meta: rgba(c.gelo, 0.75), hl: c.verde, logoTop: c.verde, logoBottom: c.gelo }
+    ? (fotoEscura
+        ? { ...raw, title: c.gelo, body: rgba(c.gelo, 0.92), strong: c.gelo,
+            meta: rgba(c.gelo, 0.75), logoTop: c.verde, logoBottom: c.gelo }
+        : { ...raw, title: c.marinho, body: c.marinho, strong: c.marinho,
+            meta: rgba(c.marinho, 0.75), logoTop: c.verde, logoBottom: c.gelo })
     : raw;
 
   const next = seq[i + 1], tn = next ? theme(c, next) : null;
@@ -282,11 +290,14 @@ function frame(s, i, ctx) {
     }));
   }
 
-  // Transição 1: símbolo partido entre capa e slide 2 (pulado quando a capa tem foto, pra não sujar a imagem)
-  if (i <= 1 && !(i === 0 && hasPhoto)) {
-    const S = 1120, [col, op] = t.ghost;
+  // Transição 1: símbolo partido entre CADA par de slides consecutivos (não só no primeiro
+  // par) — a metade que fica cortada na borda direita de um slide é a mesma que continua
+  // cortada na borda esquerda do próximo, dando sensação de elemento contínuo ao arrastar
+  // por todo o carrossel. Pulado no slide 1 quando a capa tem foto, pra não sujar a imagem.
+  if (!(i === 0 && hasPhoto)) {
+    const S = 1120, [col, op] = t.ghost, par = i % 2;
     layers.push(img(svgUri(symbolSvg(col, col, op)), S, S,
-      { position: 'absolute', left: W - S / 2 - i * W, top: -60 }));
+      { position: 'absolute', left: W - S / 2 - par * W, top: -60 }));
   }
 
   // Conteúdo (capa com foto força posição "inferior" — é onde o degradê garante contraste)
@@ -327,7 +338,7 @@ function frame(s, i, ctx) {
 export function validate(brand, post) {
   const warn = [], N = post.slides.length;
   const seq = brand.sequencias[post.capa]?.[N];
-  if (!seq) warn.push(`Não há sequência de fundos para capa "${post.capa}" com ${N} slides (use 6 a 10).`);
+  if (!seq) warn.push(`Não há sequência de fundos para capa "${post.capa}" com ${N} slides (use 5 a 10).`);
   const len = (v, max, what) => v && v.replace(/\*\*/g, '').length > max && warn.push(`${what}: ${v.replace(/\*\*/g, '').length}/${max} caracteres`);
   post.slides.forEach((s, i) => {
     const tag = `Slide ${i + 1} (${s.tipo})`;
