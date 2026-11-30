@@ -203,14 +203,27 @@ const layouts = {
   },
 
   comparacao(s, t, ctx) {
+    // Tamanho do número de destaque se adapta ao comprimento do texto: evita que
+    // valores longos (ou uma única palavra sem espaço, que não pode quebrar linha)
+    // estourem a largura do card e sejam cortados pela borda da imagem.
+    const destaqueSize = (txt) => {
+      const len = String(txt).replace(/\s+/g, ' ').trim().length;
+      if (len <= 5) return 150;
+      if (len <= 8) return 104;
+      if (len <= 12) return 78;
+      if (len <= 18) return 60;
+      return 48;
+    };
     return el({ flex: 1, flexDirection: 'column', marginTop: 52 },
       richTitle(s.titulo, ctx.typo.titulo, ctx.typo.tituloPeso, t),
       el({ marginTop: 52, alignItems: 'stretch' }, s.cards.map((cd, i) => {
         const inv = cd.bolso;
-        return el({ flex: 1, flexDirection: 'column', borderRadius: 24, padding: '40px 40px 44px', marginLeft: i ? 24 : 0,
+        const size = destaqueSize(cd.destaque);
+        return el({ flex: 1, minWidth: 0, flexDirection: 'column', borderRadius: 24, padding: '40px 40px 44px', marginLeft: i ? 24 : 0,
           backgroundColor: inv ? t.inv.card : t.card },
           mono(cd.rotulo, 24, inv ? t.inv.label : t.kicker),
-          el({ marginTop: 18, fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 150, lineHeight: '150px', letterSpacing: -6,
+          el({ marginTop: 18, flexWrap: 'wrap', fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: size,
+            lineHeight: `${Math.round(size * 1.02)}px`, letterSpacing: -0.04 * size,
             color: inv ? t.inv.text : t.title }, cd.destaque),
           el({ marginTop: 18, fontFamily: 'Space Grotesk', fontWeight: 500, fontSize: 34, lineHeight: '46px',
             color: inv ? t.inv.text : t.body }, cd.texto));
@@ -324,6 +337,13 @@ export function validate(brand, post) {
     len(s.corpo, 240, `${tag} corpo`);
     if (s.tipo === 'lista' && (s.itens.length < 3 || s.itens.length > 5)) warn.push(`${tag}: lista precisa de 3 a 5 itens`);
     (s.itens || []).forEach((it, k) => len(typeof it === 'string' ? it : it.texto, 80, `${tag} item ${k + 1}`));
+    if (s.tipo === 'comparacao') {
+      (s.cards || []).forEach((cd, k) => {
+        const destaqueLimpo = String(cd?.destaque ?? '').replace(/\s+/g, ' ').trim();
+        if (destaqueLimpo.length > 12) warn.push(`${tag} card ${k + 1} destaque: ${destaqueLimpo.length}/12 caracteres (o número fica pequeno para caber no card)`);
+        len(cd?.texto, 80, `${tag} card ${k + 1} texto`);
+      });
+    }
     if (i > 0 && s.tipo === post.slides[i - 1].tipo && s.tipo !== 'texto') warn.push(`${tag}: mesmo tipo do slide anterior`);
   });
   if (post.slides[0]?.tipo !== 'capa') warn.push('O slide 1 precisa ser "capa".');
