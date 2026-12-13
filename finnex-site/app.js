@@ -8,6 +8,12 @@
   const erro = form.querySelector('.erro');
   const botao = form.querySelector('button[type=submit]');
   const caixaCaptcha = document.getElementById('captcha');
+  // Inscrições pausadas: remova data-fechado do <form> para reabrir.
+  if (form.dataset.fechado) {
+    botao.disabled = true;
+    form.addEventListener('submit', (e) => e.preventDefault());
+    return;
+  }
   const TEXTO_BOTAO = 'Quero o ebook grátis';
   const ORIGENS = ['site', 'instagram', 'tiktok', 'youtube', 'facebook', 'whatsapp', 'email', 'outro'];
   const emailOk = (v) => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(v) && v.length <= 150;
