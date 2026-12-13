@@ -132,3 +132,27 @@ h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;max-width:22ch}
   .selo{width:88px;height:88px;font-size:.72rem;right:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* páginas internas */
+.retrato img{object-position:center 30%}
+.pagina-hero{padding:80px 0 72px}
+.pagina-hero h1{max-width:18ch}
+.duas-col{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.texto p,.texto li{color:var(--cinza);font-size:1.05rem;max-width:68ch}
+.texto p+p{margin-top:16px}
+.texto strong{color:var(--marinho)}
+.texto a{color:var(--verde-escuro)}
+.sem-topo{padding-top:0}
+.legal-doc{display:grid;grid-template-columns:220px 1fr;gap:64px;align-items:start}
+.indice{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--linha);padding-left:16px}
+.indice a{text-decoration:none;color:var(--cinza);font-size:.95rem}
+.indice a:hover{color:var(--verde-escuro)}
+.legal-doc h2{font-size:1.5rem;max-width:none;margin:48px 0 14px;scroll-margin-top:90px}
+.legal-doc h2:first-child{margin-top:0}
+.legal-doc ul{padding-left:20px;margin-top:10px}
+.legal-doc li{margin-bottom:8px}
+.legal-doc p{margin-top:10px}
+@media (max-width:860px){
+  .duas-col,.legal-doc{grid-template-columns:1fr;gap:24px}
+  .indice{position:static;flex-direction:row;flex-wrap:wrap;border:0;padding:0;gap:8px 16px}
+}
