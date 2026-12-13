@@ -62,7 +62,7 @@
   }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((el) => {
     // elemento recortado (clip-path) não é visto pelo observer: observa o pai
-    if (el.dataset.reveal === 'mascara') { el.parentElement._revela = el; io.observe(el.parentElement); }
+    if (el.dataset.reveal === 'mascara' || el.dataset.reveal === 'palco') { el.parentElement._revela = el; io.observe(el.parentElement); }
     else io.observe(el);
   });
 
@@ -94,7 +94,7 @@
   // Profundidade no hero (foto, ebook e selo em camadas)
   const visual = $('.hero-visual');
   if (visual) {
-    const ret = $('.retrato', visual), eb = $('.ebook', visual), se = $('.selo', visual);
+    const ret = $('.palco-recorte', visual), eb = $('.ebook', visual), se = $('.selo', visual);
     if (eb && !eb.querySelector('.ebook-inner')) {
       const inner = document.createElement('div'); inner.className = 'ebook-inner';
       eb.parentNode.insertBefore(inner, eb); inner.append(eb);
@@ -106,12 +106,23 @@
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      ret.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+      ret.style.transform = `perspective(1200px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+      ret.style.setProperty('--px', x); ret.style.setProperty('--py', y);
       eb.style.transform = `rotate(-6deg) translate(${x * -28}px, ${y * -20}px)`;
       if (se) se.style.transform = `translate(${x * 36}px, ${y * 30}px)`;
     });
-    hero.addEventListener('pointerleave', () => { ret.style.transform = ''; eb.style.transform = 'rotate(-6deg)'; if (se) se.style.transform = ''; });
+    hero.addEventListener('pointerleave', () => { ret.style.transform = ''; ret.style.setProperty('--px', 0); ret.style.setProperty('--py', 0); eb.style.transform = 'rotate(-6deg)'; if (se) se.style.transform = ''; });
   }
+
+  // Palco do autor: profundidade com o mouse
+  $$('.pr-autor').forEach((p) => {
+    p.addEventListener('pointermove', (e) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty('--px', (e.clientX - r.left) / r.width - 0.5);
+      p.style.setProperty('--py', (e.clientY - r.top) / r.height - 0.5);
+    });
+    p.addEventListener('pointerleave', () => { p.style.setProperty('--px', 0); p.style.setProperty('--py', 0); });
+  });
 
   // Cards: luz e inclinação
   $$('.card').forEach((c) => {

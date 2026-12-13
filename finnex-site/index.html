@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="preload" as="image" href="img/investidor-recorte.webp">
 </head>
 <body id="topo" class="carregando">
 <div class="intro" aria-hidden="true">
@@ -73,8 +74,13 @@
       </div>
 
       <div class="hero-visual">
-        <figure class="retrato">
-          <img src="img/investidor.jpg" alt="O Investidor Anônimo, de máscara geométrica escura e blazer azul-marinho, sobre fundo preto">
+        <figure class="palco-recorte ">
+          <svg class="pr-simbolo" viewBox="0 0 100 100" aria-hidden="true"><path class="s1" d="M20 42 A36 36 0 0 1 92 42 Z" fill="#19E68C"/><path class="s2" d="M8 58 A36 36 0 0 0 80 58 Z" fill="#1A2133"/></svg>
+          <div class="pr-pessoa">
+            <div class="pr-contorno"></div>
+            <img src="img/investidor-recorte.webp" alt="O Investidor Anônimo, de máscara geométrica escura e blazer azul-marinho">
+            <div class="pr-luz"></div>
+          </div>
           <figcaption>O Investidor Anônimo</figcaption>
         </figure>
         <div class="ebook" aria-hidden="true">
@@ -122,9 +128,15 @@
   <!-- AUTOR -->
   <section class="secao escuro">
     <div class="wrap autor">
-      <figure class="retrato retrato-sm" data-reveal="mascara">
-        <img src="img/investidor.jpg" alt="Retrato do Investidor Anônimo de máscara" loading="lazy">
-      </figure>
+      <figure class="palco-recorte pr-autor" data-reveal="palco">
+          <svg class="pr-simbolo" viewBox="0 0 100 100" aria-hidden="true"><path class="s1" d="M20 42 A36 36 0 0 1 92 42 Z" fill="#19E68C"/><path class="s2" d="M8 58 A36 36 0 0 0 80 58 Z" fill="#1A2133"/></svg>
+          <div class="pr-pessoa">
+            <div class="pr-contorno"></div>
+            <img src="img/investidor-recorte.webp" alt="Retrato do Investidor Anônimo de máscara" loading="lazy">
+            <div class="pr-luz"></div>
+          </div>
+          <figcaption>O Investidor Anônimo</figcaption>
+        </figure>
       <div>
         <p class="tag">O autor</p>
         <h2>Quem é o Investidor Anônimo</h2>
