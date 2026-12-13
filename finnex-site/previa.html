@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia de animações · Finnex</title>
+<meta name="claude:search" content="Prévia de duas animações para o retrato do Investidor Anônimo da Finnex: a máscara low-poly se montando em triângulos e o retrato recortado com luz e profundidade. Fundo azul-marinho com verde, botões para repetir cada animação.">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh}
+.topo{padding:48px 0 24px}
+.topo h1{font-size:clamp(2rem,4vw,3rem)}
+.topo p{color:var(--cinza-claro);margin-top:10px;max-width:60ch}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:64px}
+.opcao{background:var(--tinta);border:1px solid var(--contorno);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cab h2{font-size:1.3rem;max-width:none}
+.cab p{color:var(--cinza-claro);font-size:.9rem;margin-top:4px}
+.palco{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#05080f}
+.repetir{background:transparent;border:1px solid var(--contorno);color:var(--gelo);font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px}
+.repetir:hover{border-color:var(--verde);color:var(--verde)}
+
+/* ---------- Opção 1 ---------- */
+#p1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s cubic-bezier(.16,1,.3,1)}
+#p1.foto img{opacity:1}
+#p1 canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- Opção 2 ---------- */
+#p2{background:radial-gradient(70% 60% at 50% 40%,#101a2e,#05080f 70%);--x:0;--y:0}
+#p2 .simbolo{position:absolute;width:86%;left:7%;top:6%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+#p2 .simbolo path{transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1s}
+#p2 .s1{transform:translate(-60px,-60px);opacity:0}
+#p2 .s2{transform:translate(60px,60px);opacity:0}
+#p2.on .s1,#p2.on .s2{transform:none;opacity:1}
+#p2 .s2{transition-delay:.15s!important}
+#p2 .pessoa{position:absolute;inset:0;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+#p2 .pessoa img,#p2 .luz,#p2 .contorno{position:absolute;inset:0;width:100%;height:100%}
+#p2 .pessoa img{object-fit:cover;transform:translateY(18%) scale(1.05);opacity:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1) .5s,opacity 1s .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+#p2.on .pessoa img{transform:none;opacity:1}
+#p2 .contorno{-webkit-mask:url(img/investidor-recorte.webp) center/cover;mask:url(img/investidor-recorte.webp) center/cover;background:#19E68C;opacity:0;filter:blur(0);transform:scale(1.012);z-index:-1}
+#p2.on .contorno{animation:aro 2.4s cubic-bezier(.16,1,.3,1) 1.4s forwards}
+@keyframes aro{0%{opacity:0;filter:blur(18px)}40%{opacity:1;filter:blur(6px)}100%{opacity:.55;filter:blur(3px)}}
+#p2 .luz{-webkit-mask:url(img/investidor-recorte.webp) center/cover;mask:url(img/investidor-recorte.webp) center/cover;background:linear-gradient(105deg,transparent 35%,rgba(25,230,140,.0) 40%,rgba(160,255,210,.55) 50%,rgba(25,230,140,0) 60%,transparent 65%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;opacity:0}
+#p2.on .luz{animation:varre 2.2s cubic-bezier(.65,0,.35,1) 1.9s forwards,varre2 7s cubic-bezier(.65,0,.35,1) 5s infinite}
+@keyframes varre{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+@keyframes varre2{0%,70%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+#p2 .legenda{position:absolute;left:18px;bottom:18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(10,15,28,.75);padding:8px 12px;border-radius:8px;opacity:0;transform:translateY(10px);transition:all .8s cubic-bezier(.16,1,.3,1) 2.6s}
+#p2.on .legenda{opacity:1;transform:none}
+.nota-p{color:var(--cinza-claro);font-size:.88rem}
+@media(max-width:820px){.grade{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topo">
+    <p class="tag">Prévia</p>
+    <h1>Qual animação do Investidor fica melhor?</h1>
+    <p>As duas rodam ao abrir. Use "Repetir" para ver de novo. Na opção 2, passe o mouse sobre o palco para ver a profundidade.</p>
+  </div>
+  <div class="grade">
+    <section class="opcao">
+      <div class="cab">
+        <div><h2>1 · Máscara se construindo</h2><p>Triângulos se montam no retrato low-poly e revelam a foto.</p></div>
+        <button class="repetir" id="r1">Repetir</button>
+      </div>
+      <div class="palco" id="p1">
+        <img src="img/investidor.jpg" alt="O Investidor Anônimo de máscara">
+        <canvas></canvas>
+      </div>
+      <p class="nota-p">Feito em código a partir da foto. Bom para a abertura do site e a seção do autor.</p>
+    </section>
+
+    <section class="opcao">
+      <div class="cab">
+        <div><h2>2 · Retrato recortado</h2><p>O Investidor surge sem fundo, com aro verde e luz nas faces.</p></div>
+        <button class="repetir" id="r2">Repetir</button>
+      </div>
+      <div class="palco" id="p2">
+        <svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true"><path class="s1" d="M20 42 A36 36 0 0 1 92 42 Z" fill="#19E68C"/><path class="s2" d="M8 58 A36 36 0 0 0 80 58 Z" fill="#1A2133"/></svg>
+        <div class="pessoa">
+          <div class="contorno"></div>
+          <img src="img/investidor-recorte.webp" alt="O Investidor Anônimo recortado">
+          <div class="luz"></div>
+        </div>
+        <span class="legenda">O Investidor Anônimo</span>
+      </div>
+      <p class="nota-p">PNG recortado em camadas, com o símbolo da Finnex atrás. Bom para o hero do site.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+  const easeInOut = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2);
+
+  /* ---------- Opção 1: triângulos ---------- */
+  const p1 = document.getElementById('p1');
+  const cv = p1.querySelector('canvas');
+  const ctx = cv.getContext('2d');
+  const foto = p1.querySelector('img');
+  let tris = [], S = 0, raf1 = 0;
+
+  function prepara() {
+    S = Math.round(cv.clientWidth * Math.min(devicePixelRatio, 2));
+    cv.width = cv.height = S;
+    const off = document.createElement('canvas'); off.width = off.height = S;
+    const o = off.getContext('2d'); o.drawImage(foto, 0, 0, S, S);
+    const px = o.getImageData(0, 0, S, S).data;
+    const N = 26, c = S / N, pts = [];
+    for (let j = 0; j <= N; j++) {
+      pts[j] = [];
+      for (let i = 0; i <= N; i++) {
+        const borda = i === 0 || j === 0 || i === N || j === N;
+        pts[j][i] = [i * c + (borda ? 0 : (Math.random() - 0.5) * c * 0.8), j * c + (borda ? 0 : (Math.random() - 0.5) * c * 0.8)];
+      }
+    }
+    const cor = (x, y) => {
+      const k = (Math.min(S - 1, Math.max(0, y | 0)) * S + Math.min(S - 1, Math.max(0, x | 0))) * 4;
+      return [px[k], px[k + 1], px[k + 2]];
+    };
+    tris = [];
+    const cx = S * 0.5, cy = S * 0.42;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const a = pts[j][i], b = pts[j][i + 1], d = pts[j + 1][i], e = pts[j + 1][i + 1];
+      const pares = (i + j) % 2 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]];
+      for (const t of pares) {
+        const mx = (t[0][0] + t[1][0] + t[2][0]) / 3, my = (t[0][1] + t[1][1] + t[2][1]) / 3;
+        const dist = Math.hypot(mx - cx, my - cy) / S;
+        const ang = Math.random() * Math.PI * 2, r = S * (0.4 + Math.random() * 0.7);
+        tris.push({ t, mx, my, rgb: cor(mx, my), dx: Math.cos(ang) * r, dy: Math.sin(ang) * r, rot: (Math.random() - 0.5) * 6, atraso: dist * 1300 + Math.random() * 350 });
+      }
+    }
+  }
+
+  function roda1() {
+    cancelAnimationFrame(raf1);
+    p1.classList.remove('foto');
+    if (!S) prepara();
+    const t0 = performance.now(), VOO = 1200, FIM = 2900, SAIDA = 3300;
+    const quadro = (agora) => {
+      const t = agora - t0;
+      ctx.clearRect(0, 0, S, S);
+      ctx.fillStyle = '#05080f';
+      if (t < FIM + 200) ctx.fillRect(0, 0, S, S);
+      const preenche = Math.min(1, Math.max(0, (t - 2000) / 700));
+      const some = Math.min(1, Math.max(0, (t - SAIDA) / 1100));
+      if (some > 0) p1.classList.add('foto');
+      for (const o of tris) {
+        const p = easeOut(Math.min(1, Math.max(0, (t - o.atraso) / VOO)));
+        if (p <= 0) continue;
+        const sa = Math.min(1, Math.max(0, (some * 1.6 - (1 - o.atraso / 1650) * 0.6)));
+        if (sa >= 1) continue;
+        const k = 1 - p;
+        ctx.save();
+        ctx.translate(o.mx + o.dx * k, o.my + o.dy * k);
+        ctx.rotate(o.rot * k);
+        ctx.scale(p, p);
+        ctx.beginPath();
+        ctx.moveTo(o.t[0][0] - o.mx, o.t[0][1] - o.my);
+        ctx.lineTo(o.t[1][0] - o.mx, o.t[1][1] - o.my);
+        ctx.lineTo(o.t[2][0] - o.mx, o.t[2][1] - o.my);
+        ctx.closePath();
+        const [r, g, b] = o.rgb;
+        ctx.globalAlpha = 1 - sa;
+        // antes de preencher: tom verde da marca; depois: cor da foto
+        const mix = (x, y) => Math.round(x + (y - x) * preenche);
+        ctx.fillStyle = `rgb(${mix(10, r)},${mix(40 + p * 30, g)},${mix(34, b)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(25,230,140,${(1 - preenche) * 0.9 + 0.08})`;
+        ctx.lineWidth = Math.max(1, S / 700);
+        ctx.stroke();
+        ctx.restore();
+      }
+      if (t < SAIDA + 1400) raf1 = requestAnimationFrame(quadro);
+      else ctx.clearRect(0, 0, S, S);
+    };
+    raf1 = requestAnimationFrame(quadro);
+  }
+  const comeca1 = () => (foto.complete ? roda1() : foto.addEventListener('load', roda1, { once: true }));
+  document.getElementById('r1').addEventListener('click', roda1);
+  new ResizeObserver(() => { S = 0; }).observe(cv);
+
+  /* ---------- Opção 2: recorte ---------- */
+  const p2 = document.getElementById('p2');
+  const roda2 = () => { p2.classList.remove('on'); void p2.offsetWidth; p2.classList.add('on'); };
+  document.getElementById('r2').addEventListener('click', roda2);
+  const pessoa = p2.querySelector('.pessoa'), simb = p2.querySelector('.simbolo');
+  p2.addEventListener('pointermove', (e) => {
+    const r = p2.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    pessoa.style.transform = `translate(${x * 18}px, ${y * 10}px) rotateY(${x * 4}deg)`;
+    simb.style.transform = `translate(${x * -30}px, ${y * -22}px)`;
+  });
+  p2.addEventListener('pointerleave', () => { pessoa.style.transform = ''; simb.style.transform = ''; });
+
+  addEventListener('load', () => { comeca1(); roda2(); });
+}
+</script>
+</body>
+</html>
