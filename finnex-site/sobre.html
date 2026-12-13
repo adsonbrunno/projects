@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body id="topo">
+<div class="progresso" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -27,7 +29,7 @@
   <section class="hero pagina-hero">
     <div class="wrap">
       <p class="tag">Sobre a Finnex</p>
-      <h1>Educação financeira para quem quer <em>começar</em>.</h1>
+      <h1 class="split">Educação financeira para quem quer <em>começar</em>.</h1>
       <p class="lead">A Finnex nasceu de uma ideia simples: investir não é privilégio de quem já é rico. É um caminho que qualquer pessoa com renda pode trilhar, com informação clara, disciplina e paciência.</p>
     </div>
   </section>
@@ -35,7 +37,7 @@
   <section class="secao claro">
     <div class="wrap duas-col">
       <div>
-        <h2>O que a Finnex faz</h2>
+        <h2 data-reveal>O que a Finnex faz</h2>
       </div>
       <div class="texto">
         <p>Produzimos conteúdo educativo sobre finanças pessoais e investimentos no Instagram, no TikTok e em materiais gratuitos, como o ebook <strong>Primeiros passos para investir</strong>.</p>
@@ -47,12 +49,12 @@
 
   <section class="secao escuro">
     <div class="wrap autor">
-      <figure class="retrato retrato-sm">
+      <figure class="retrato retrato-sm" data-reveal="mascara">
         <img src="img/investidor.jpg" alt="Retrato do Investidor Anônimo de máscara" loading="lazy">
       </figure>
       <div>
         <p class="tag">Quem está por trás</p>
-        <h2>O Investidor Anônimo</h2>
+        <h2 data-reveal>O Investidor Anônimo</h2>
         <p>A Finnex foi criada por um <strong>CLT</strong> que começou do zero. Investe há <strong>mais de cinco anos</strong>, com o próprio salário, sem herança e sem atalhos, e já passou dos <strong>6 dígitos investidos</strong>.</p>
         <p>Ele prefere não mostrar o rosto. Por segurança, a identidade fica preservada, e o que importa aqui é o caminho, não quem o percorreu.</p>
         <p class="aviso">O personagem que aparece nos vídeos da Finnex é criado com inteligência artificial para preservar a identidade do autor. A história e o conteúdo são dele.</p>
@@ -62,11 +64,11 @@
 
   <section class="secao claro">
     <div class="wrap">
-      <h2>No que acreditamos</h2>
+      <h2 data-reveal>No que acreditamos</h2>
       <div class="pilares">
-        <article><h3><span>P</span>az</h3><p>Dinheiro organizado é menos ansiedade. Um imprevisto não precisa virar uma crise.</p></article>
-        <article><h3><span>P</span>revisibilidade</h3><p>Planejar o futuro com números, não com sorte nem com promessas fáceis.</p></article>
-        <article><h3><span>P</span>atrimônio</h3><p>Constância vence pressa. Mês a mês, o dinheiro vira liberdade de escolha.</p></article>
+        <article data-reveal><h3><span>P</span>az</h3><p>Dinheiro organizado é menos ansiedade. Um imprevisto não precisa virar uma crise.</p></article>
+        <article data-reveal><h3><span>P</span>revisibilidade</h3><p>Planejar o futuro com números, não com sorte nem com promessas fáceis.</p></article>
+        <article data-reveal><h3><span>P</span>atrimônio</h3><p>Constância vence pressa. Mês a mês, o dinheiro vira liberdade de escolha.</p></article>
       </div>
     </div>
   </section>
@@ -74,7 +76,7 @@
   <section class="secao claro sem-topo">
     <div class="wrap duas-col">
       <div>
-        <h2>Transparência</h2>
+        <h2 data-reveal>Transparência</h2>
       </div>
       <div class="texto">
         <p>O conteúdo da Finnex é <strong>educativo</strong> e não constitui recomendação de investimento. Cada pessoa tem uma situação financeira, objetivos e perfil de risco diferentes.</p>
@@ -85,7 +87,7 @@
 
   <section class="secao verde cta">
     <div class="wrap">
-      <h2>Comece pelo primeiro passo.</h2>
+      <h2 data-reveal>Comece pelo primeiro passo.</h2>
       <p>Receba grátis o ebook assim que ele for lançado.</p>
       <a href="index.html#lista" class="btn btn-dark">Entrar na lista de espera</a>
     </div>
@@ -106,5 +108,6 @@
     <p class="legal">© 2026 Finnex. Todos os direitos reservados.</p>
   </div>
 </footer>
+<script src="motion.js"></script>
 </body>
 </html>

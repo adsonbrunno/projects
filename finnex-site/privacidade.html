@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body id="topo">
+<div class="progresso" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -27,7 +29,7 @@
   <section class="hero pagina-hero">
     <div class="wrap">
       <p class="tag">Última atualização: 13 de dezembro de 2026</p>
-      <h1>Política de Privacidade</h1>
+      <h1 class="split">Política de Privacidade</h1>
       <p class="lead">Seus dados são seus. Aqui explicamos, em linguagem simples, o que coletamos, por que coletamos e como você pode controlar tudo isso, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
     </div>
   </section>
@@ -46,7 +48,7 @@
         <a href="#contato">Contato</a>
       </nav>
 
-      <article class="texto">
+      <article class="texto" data-reveal>
         <h2 id="resumo">Resumo</h2>
         <ul>
           <li>Coletamos apenas nome, e-mail e, se você quiser, WhatsApp.</li>
@@ -104,7 +106,7 @@
         <h2 id="contato">8. Contato</h2>
         <p>Para exercer seus direitos ou tirar dúvidas sobre privacidade, escreva para <a href="mailto:finnexbr@gmail.com">finnexbr@gmail.com</a> ou fale com a Finnex pelo <a href="https://www.instagram.com/finnexbr/" target="_blank" rel="noopener">Instagram @finnexbr</a>. Respondemos em até 15 dias, como prevê a LGPD.</p>
 
-        <h2>9. Alterações</h2>
+        <h2 data-reveal>9. Alterações</h2>
         <p>Podemos atualizar esta política. A data da última atualização fica sempre no topo da página, e mudanças relevantes serão comunicadas por e-mail.</p>
       </article>
     </div>
@@ -125,5 +127,6 @@
     <p class="legal">© 2026 Finnex. Todos os direitos reservados.</p>
   </div>
 </footer>
+<script src="motion.js"></script>
 </body>
 </html>

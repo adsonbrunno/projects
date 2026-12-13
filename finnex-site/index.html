@@ -13,8 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
-<body id="topo">
+<body id="topo" class="carregando">
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 100 100" width="96" height="96"><path class="m1" d="M20 42 A36 36 0 0 1 92 42 Z" fill="#19E68C"/><path class="m2" d="M8 58 A36 36 0 0 0 80 58 Z" fill="#F4F6F8"/></svg>
+</div>
+<div class="progresso" aria-hidden="true"></div>
+<div class="brilho" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -30,9 +36,9 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
-      <div class="hero-copy">
+      <div class="hero-copy" data-stagger>
         <p class="tag">Ebook gratuito</p>
-        <h1>Investir é sobre ter <em>paz</em> e construir patrimônio.</h1>
+        <h1 class="split">Investir é sobre ter <em>paz</em> e construir patrimônio.</h1>
         <p class="lead">Entre na lista e receba grátis o ebook <strong>Primeiros passos para investir</strong>, escrito pelo Investidor Anônimo: um CLT que começou do zero, já tem mais de 6 dígitos investidos e decidiu mostrar o caminho. Investimento não é só para quem já é rico. É para quem decide começar.</p>
 
         <div id="lista" class="form-card">
@@ -54,7 +60,7 @@
               <span>Li e aceito a <a href="privacidade.html">Política de Privacidade</a> e aceito receber o ebook e conteúdos da Finnex por e-mail e WhatsApp. Posso cancelar quando quiser.</span>
             </label>
             <p class="erro" role="alert" hidden></p>
-            <button type="submit" class="btn btn-block">Quero o ebook grátis</button>
+            <button type="submit" class="btn btn-block brilhante">Quero o ebook grátis</button>
             <p class="nota">Sem spam. Seus dados não são vendidos nem compartilhados.</p>
           </form>
 
@@ -83,16 +89,32 @@
     </div>
   </section>
 
+  <section class="numeros">
+    <div class="wrap numeros-grid">
+      <div class="num-item" data-reveal><strong><span data-count="5">0</span>+</strong><span>anos investindo com disciplina</span></div>
+      <div class="num-item" data-reveal><strong><span data-count="6">0</span> dígitos</strong><span>investidos a partir do salário</span></div>
+      <div class="num-item" data-reveal><strong><span data-count="100">0</span>%</strong><span>CLT, sem herança</span></div>
+      <div class="num-item" data-reveal><strong><span data-count="0">0</span> atalhos</strong><span>só método e constância</span></div>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <span>Paz</span><i></i><span>Previsibilidade</span><i></i><span>Patrimônio</span><i></i><span>Reserva de emergência</span><i></i><span>Juros e Selic</span><i></i><span>Risco, prazo e objetivo</span><i></i>
+      <span>Paz</span><i></i><span>Previsibilidade</span><i></i><span>Patrimônio</span><i></i><span>Reserva de emergência</span><i></i><span>Juros e Selic</span><i></i><span>Risco, prazo e objetivo</span><i></i>
+    </div>
+  </div>
+
   <!-- CONTEÚDO -->
   <section class="secao claro">
     <div class="wrap">
-      <h2>Como investir, e não <span class="risco">em que</span> investir.</h2>
-      <p class="sub">O ebook não indica ativos nem promete rentabilidade. Ele ensina a base que quase ninguém explica, para você tomar as próprias decisões com segurança.</p>
+      <h2 data-reveal>Como investir, e não <span class="risco">em que</span> investir.</h2>
+      <p class="sub" data-reveal>O ebook não indica ativos nem promete rentabilidade. Ele ensina a base que quase ninguém explica, para você tomar as próprias decisões com segurança.</p>
       <div class="cards">
-        <article class="card"><span class="num">01</span><h3>Seu ponto de partida</h3><p>Como mapear quanto entra, quanto sai e quanto sobra para investir todo mês.</p></article>
-        <article class="card"><span class="num">02</span><h3>Reserva de emergência</h3><p>Quanto guardar, onde deixar esse dinheiro e por que ela vem antes de tudo.</p></article>
-        <article class="card"><span class="num">03</span><h3>Juros, inflação e Selic</h3><p>Como a economia do país mexe no seu bolso e no rendimento do seu dinheiro.</p></article>
-        <article class="card"><span class="num">04</span><h3>Risco, prazo e objetivo</h3><p>Os tipos de investimento e como pensar antes de escolher qualquer um deles.</p></article>
+        <article class="card" data-reveal><span class="num">01</span><h3>Seu ponto de partida</h3><p>Como mapear quanto entra, quanto sai e quanto sobra para investir todo mês.</p></article>
+        <article class="card" data-reveal><span class="num">02</span><h3>Reserva de emergência</h3><p>Quanto guardar, onde deixar esse dinheiro e por que ela vem antes de tudo.</p></article>
+        <article class="card" data-reveal><span class="num">03</span><h3>Juros, inflação e Selic</h3><p>Como a economia do país mexe no seu bolso e no rendimento do seu dinheiro.</p></article>
+        <article class="card" data-reveal><span class="num">04</span><h3>Risco, prazo e objetivo</h3><p>Os tipos de investimento e como pensar antes de escolher qualquer um deles.</p></article>
       </div>
     </div>
   </section>
@@ -100,7 +122,7 @@
   <!-- AUTOR -->
   <section class="secao escuro">
     <div class="wrap autor">
-      <figure class="retrato retrato-sm">
+      <figure class="retrato retrato-sm" data-reveal="mascara">
         <img src="img/investidor.jpg" alt="Retrato do Investidor Anônimo de máscara" loading="lazy">
       </figure>
       <div>
@@ -118,21 +140,22 @@
   <!-- PILARES -->
   <section class="secao claro">
     <div class="wrap">
-      <h2>Investir não é só para ricos. É para quem quer construir o próprio patrimônio.</h2>
+      <h2 data-reveal>Investir não é só para ricos. É para quem quer construir o próprio patrimônio.</h2>
       <div class="pilares">
-        <article><h3><span>P</span>az</h3><p>Saber que um imprevisto não vira uma crise e dormir sem preocupação com dinheiro.</p></article>
-        <article><h3><span>P</span>revisibilidade</h3><p>Planejar o futuro com números, não com sorte.</p></article>
-        <article><h3><span>P</span>atrimônio</h3><p>Ver o dinheiro crescer mês a mês e virar liberdade de escolha.</p></article>
+        <article data-reveal><h3><span>P</span>az</h3><p>Saber que um imprevisto não vira uma crise e dormir sem preocupação com dinheiro.</p></article>
+        <article data-reveal><h3><span>P</span>revisibilidade</h3><p>Planejar o futuro com números, não com sorte.</p></article>
+        <article data-reveal><h3><span>P</span>atrimônio</h3><p>Ver o dinheiro crescer mês a mês e virar liberdade de escolha.</p></article>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="secao verde cta">
+    <svg class="cta-simbolo" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 42 A36 36 0 0 1 92 42 Z" fill="#0A0F1C" opacity=".08"/><path d="M8 58 A36 36 0 0 0 80 58 Z" fill="#0A0F1C" opacity=".05"/></svg>
     <div class="wrap">
-      <h2>O primeiro passo é saber por onde começar.</h2>
+      <h2 data-reveal>O primeiro passo é saber por onde começar.</h2>
       <p>O ebook é gratuito. Basta deixar seu nome e e-mail para receber assim que for lançado.</p>
-      <a href="#lista" class="btn btn-dark">Entrar na lista de espera</a>
+      <a href="#lista" class="btn btn-dark magnetico">Entrar na lista de espera</a>
     </div>
   </section>
 </main>
@@ -153,5 +176,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
