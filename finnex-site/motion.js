@@ -55,11 +55,16 @@
   };
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (!en.isIntersecting) return;
-    en.target.classList.add('on');
-    $$('[data-count]', en.target).forEach(contador);
+    const alvo = en.target._revela || en.target;
+    alvo.classList.add('on');
+    $$('[data-count]', alvo).forEach(contador);
     io.unobserve(en.target);
   }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal]').forEach((el) => io.observe(el));
+  $$('[data-reveal]').forEach((el) => {
+    // elemento recortado (clip-path) não é visto pelo observer: observa o pai
+    if (el.dataset.reveal === 'mascara') { el.parentElement._revela = el; io.observe(el.parentElement); }
+    else io.observe(el);
+  });
 
   // Rolagem: barra de progresso, nav compacta/oculta, parallax
   const nav = $('.nav'), barra = $('.progresso');
