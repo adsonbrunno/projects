@@ -10,8 +10,6 @@
 <meta property="og:image" content="img/investidor.jpg">
 <meta name="theme-color" content="#0A0F1C">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="preload" as="image" href="img/investidor-recorte.webp">
@@ -43,7 +41,7 @@
         <p class="lead">Entre na lista e receba grátis o ebook <strong>Primeiros passos para investir</strong>, escrito pelo Investidor Anônimo: um CLT que começou do zero, já tem mais de 6 dígitos investidos e decidiu mostrar o caminho. Investimento não é só para quem já é rico. É para quem decide começar.</p>
 
         <div id="lista" class="form-card">
-          <form id="form-lista" novalidate data-endpoint="">
+          <form id="form-lista" novalidate action="/api/leads" data-endpoint="/api/leads" data-sitekey="">
             <label class="field">
               <span>Seu nome</span>
               <input type="text" name="nome" autocomplete="given-name" placeholder="Como podemos te chamar?" required>
@@ -60,8 +58,12 @@
               <input type="checkbox" name="consentimento" required>
               <span>Li e aceito a <a href="privacidade.html">Política de Privacidade</a> e aceito receber o ebook e conteúdos da Finnex por e-mail e WhatsApp. Posso cancelar quando quiser.</span>
             </label>
+            <div class="armadilha" aria-hidden="true">
+              <label>Site <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="captcha" id="captcha"></div>
             <p class="erro" role="alert" hidden></p>
-            <button type="submit" class="btn btn-block brilhante">Quero o ebook grátis</button>
+            <button type="submit" class="btn btn-block brilhante" disabled>Quero o ebook grátis</button>
             <p class="nota">Sem spam. Seus dados não são vendidos nem compartilhados.</p>
           </form>
 

@@ -2,6 +2,7 @@
 @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-500.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-700.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
 
 :root{
   --marinho:#0A0F1C;--verde:#19E68C;--verde-escuro:#00A86B;--gelo:#F4F6F8;--nevoa:#E9ECF1;
@@ -166,3 +167,7 @@ h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;max-width:22ch}
 .ebook-marca{display:flex;align-items:center;gap:6px}
 .ebook-tag{color:var(--verde);opacity:1}
 .ebook-autor{color:var(--cinza-claro);border-top:1px solid var(--contorno);padding-top:8px}
+.armadilha{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.captcha{min-height:65px;margin:4px 0 2px}
+.captcha:empty{min-height:0}
+form button[disabled]{opacity:.55;cursor:not-allowed}
