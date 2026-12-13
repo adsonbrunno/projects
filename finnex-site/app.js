@@ -45,9 +45,12 @@
         const r = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nome, email, whatsapp, consentimento: true, origem: 'landing-ebook', data: new Date().toISOString() }),
+          body: JSON.stringify({ nome, email, whatsapp, consentimento: true, origem: new URLSearchParams(location.search).get('utm_source') || 'site', data: new Date().toISOString() }),
         });
         if (!r.ok) throw new Error(r.status);
+      }
+      if (!endpoint) {
+        sucesso.querySelector('.sucesso-msg').textContent = 'Modo de prévia: o cadastro ainda não foi enviado para lugar nenhum. Com o site no ar e ligado ao n8n, esta mensagem confirma a entrada na lista.';
       }
       form.hidden = true;
       sucesso.hidden = false;

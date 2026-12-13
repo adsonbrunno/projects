@@ -156,3 +156,13 @@ h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;max-width:22ch}
   .duas-col,.legal-doc{grid-template-columns:1fr;gap:24px}
   .indice{position:static;flex-direction:row;flex-wrap:wrap;border:0;padding:0;gap:8px 16px}
 }
+
+/* identidade: logo, capa e serifa de apoio */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.lead,.sub,.autor p,.texto p,.texto li,.pilares p,.cta p{font-family:"Source Serif 4",Georgia,serif}
+.ebook{background:var(--marinho);color:var(--gelo);border:1px solid var(--contorno);overflow:hidden;box-shadow:-8px 0 0 #070B15,0 30px 60px rgba(0,0,0,.55)}
+.ebook>*{position:relative}
+.ebook .ebook-simbolo{position:absolute;right:-40%;top:18%;width:110%;height:auto}
+.ebook-marca{display:flex;align-items:center;gap:6px}
+.ebook-tag{color:var(--verde);opacity:1}
+.ebook-autor{color:var(--cinza-claro);border-top:1px solid var(--contorno);padding-top:8px}
